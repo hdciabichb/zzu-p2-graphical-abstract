@@ -1,0 +1,39 @@
+{
+  "theme_version": "1.0",
+  "font_family": "Arial, Helvetica, Liberation Sans, Noto Sans, Noto Sans CJK SC, sans-serif",
+  "colors": {
+    "background": "#FFFFFF",
+    "ink": "#17202A",
+    "muted": "#5D6D7E",
+    "accent": "#0072B2",
+    "secondary": "#D55E00",
+    "teal": "#009E73",
+    "purple": "#CC79A7",
+    "yellow": "#E69F00",
+    "sky": "#56B4E9",
+    "light_blue": "#E8F3F8",
+    "light_orange": "#FBEFE8",
+    "light_teal": "#E7F5F0",
+    "light_gray": "#F4F6F7",
+    "border": "#AAB7B8",
+    "missing": "#7F8C8D"
+  },
+  "category_cycle": ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9"],
+  "sequential_scale": ["#F7FBFF", "#C6DBEF", "#6BAED6", "#2171B5", "#08306B"],
+  "diverging_scale": ["#2166AC", "#67A9CF", "#F7F7F7", "#EF8A62", "#B2182B"],
+  "font_size_pt": {
+    "title": 16.0,
+    "section": 11.0,
+    "body": 9.0,
+    "label": 8.0,
+    "small": 7.5,
+    "minimum": 7.0
+  },
+  "line_height": 1.22,
+  "padding_mm": 2.0,
+  "stroke_mm": 0.35,
+  "connector_stroke_mm": 0.45,
+  "corner_radius_mm": 1.8,
+  "png_dpi": 300,
+  "units_per_mm": 10
+}

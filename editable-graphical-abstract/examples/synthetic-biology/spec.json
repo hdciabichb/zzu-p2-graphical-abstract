@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "metadata": {"title": "Ligand-driven receptor signaling", "case_id": "synthetic-biology-only", "language": "en", "example_only": true},
+  "canvas": {"width_mm": 200, "height_mm": 110, "margin_mm": 5, "background": "#FFFFFF", "reading_direction": "left-to-right"},
+  "story": {
+    "question": {"node_ids": ["question-text"], "source_refs": ["B1"]},
+    "method": {"node_ids": ["ligand-node", "receptor-node", "method-label"], "source_refs": ["B1"]},
+    "result": {"node_ids": ["response-chart", "missing-note"], "source_refs": ["B1"]},
+    "conclusion": {"node_ids": ["response-metric", "conclusion-text"], "source_refs": ["B1"]}
+  },
+  "sources": {
+    "B1": {
+      "path": "source.md", "kind": "text", "locator": "Lines 3–5, synthetic example",
+      "excerpt": "The illustrative question asks how ligand L changes receptor R signaling. In the synthetic mechanism, ligand L activates receptor R, and receptor R activates response T. Response T is 1.0 fold change at 0 h, 1.5 fold change at 4 h, not reported at 8 h, and 2.4 fold change at 24 h. The 8 h gap is intentionally retained as missing rather than interpolated. The response trajectory leads to the conclusion that sustained receptor signaling increases response T in this synthetic example.",
+      "entities": [
+        {"id": "question", "label": "ligand L signaling question"},
+        {"id": "ligand", "label": "ligand L"},
+        {"id": "receptor", "label": "receptor R"},
+        {"id": "response", "label": "response T"},
+        {"id": "conclusion", "label": "sustained signaling increases response T"}
+      ],
+      "assertions": [
+        {"subject": "question", "predicate": "sequence", "object": "ligand", "qualifier": "research workflow"},
+        {"subject": "ligand", "predicate": "activates", "object": "receptor", "qualifier": "synthetic mechanism"},
+        {"subject": "receptor", "predicate": "activates", "object": "response", "qualifier": "synthetic mechanism"},
+        {"subject": "response", "predicate": "sequence", "object": "conclusion", "qualifier": "interpretation"}
+      ],
+      "claims": {
+        "c-question": {"display_text": "How does ligand L alter receptor R signaling?", "statement": "The illustrative question asks how ligand L changes receptor R signaling.", "qualifier": "research question"},
+        "c-method": {"display_text": "Ligand L activates receptor R, which activates response T", "statement": "In the synthetic mechanism, ligand L activates receptor R, and receptor R activates response T.", "qualifier": "synthetic mechanism"},
+        "c-missing": {"display_text": "Gap at 8 h: not reported; no interpolation", "statement": "The 8 h gap is intentionally retained as missing rather than interpolated.", "qualifier": "missing observation"},
+        "c-conclusion": {"display_text": "Sustained receptor signaling increases response T", "statement": "The response trajectory leads to the conclusion that sustained receptor signaling increases response T in this synthetic example.", "qualifier": "synthetic interpretation"}
+      },
+      "measurements": {
+        "t0": {"value": 1.0, "unit": "fold change", "x": 0, "conditions": "synthetic response T"},
+        "t4": {"value": 1.5, "unit": "fold change", "x": 4, "conditions": "synthetic response T"},
+        "t8": {"value": null, "unit": "fold change", "x": 8, "conditions": "not reported; no interpolation"},
+        "t24": {"value": 2.4, "unit": "fold change", "x": 24, "conditions": "synthetic response T"}
+      }
+    }
+  },
+  "nodes": [
+    {"id": "title", "type": "text", "role": "annotation", "source_refs": ["B1"], "x": 8, "y": 6, "w": 135, "h": 10, "text": "Ligand-driven receptor signaling", "font_size_pt": 15, "min_font_size_pt": 12, "bold": true},
+    {"id": "example-badge", "type": "text", "role": "decoration", "decorative": true, "x": 154, "y": 7, "w": 38, "h": 6, "text": "SYNTHETIC EXAMPLE", "font_size_pt": 7.5, "min_font_size_pt": 7, "color": "#5D6D7E", "align": "right"},
+    {"id": "question-bg", "type": "shape", "role": "decoration", "decorative": true, "shape": "rect", "x": 7, "y": 20, "w": 34, "h": 70, "fill": "#F4F6F7", "stroke": "none", "radius_mm": 2, "layer": "background"},
+    {"id": "method-bg", "type": "shape", "role": "decoration", "decorative": true, "shape": "rect", "x": 47, "y": 20, "w": 50, "h": 70, "fill": "#E8F3F8", "stroke": "none", "radius_mm": 2, "layer": "background"},
+    {"id": "result-bg", "type": "shape", "role": "decoration", "decorative": true, "shape": "rect", "x": 103, "y": 20, "w": 52, "h": 70, "fill": "#F4F6F7", "stroke": "none", "radius_mm": 2, "layer": "background"},
+    {"id": "conclusion-bg", "type": "shape", "role": "decoration", "decorative": true, "shape": "rect", "x": 161, "y": 20, "w": 32, "h": 70, "fill": "#E7F5F0", "stroke": "none", "radius_mm": 2, "layer": "background"},
+    {"id": "question-kicker", "type": "text", "role": "decoration", "decorative": true, "x": 10, "y": 23, "w": 26, "h": 5, "text": "01  QUESTION", "font_size_pt": 7.5, "min_font_size_pt": 7, "bold": true, "color": "#5D6D7E"},
+    {"id": "method-kicker", "type": "text", "role": "decoration", "decorative": true, "x": 50, "y": 23, "w": 30, "h": 5, "text": "02  MECHANISM", "font_size_pt": 7.5, "min_font_size_pt": 7, "bold": true, "color": "#0072B2"},
+    {"id": "result-kicker", "type": "text", "role": "decoration", "decorative": true, "x": 106, "y": 23, "w": 30, "h": 5, "text": "03  RESULT", "font_size_pt": 7.5, "min_font_size_pt": 7, "bold": true, "color": "#5D6D7E"},
+    {"id": "conclusion-kicker", "type": "text", "role": "decoration", "decorative": true, "x": 164, "y": 23, "w": 25, "h": 5, "text": "04  OUTCOME", "font_size_pt": 7, "min_font_size_pt": 7, "bold": true, "color": "#006B4F"},
+    {"id": "question-text", "type": "text", "role": "question", "entity_id": "question", "source_refs": ["B1"], "claim_ref": {"source": "B1", "id": "c-question"}, "x": 10, "y": 31, "w": 28, "h": 29, "text": "How does ligand L alter receptor R signaling?", "font_size_pt": 10, "min_font_size_pt": 8, "bold": true, "valign": "top"},
+    {"id": "cell-context", "type": "icon", "role": "annotation", "entity_id": "response", "source_refs": ["B1"], "icon": "cell", "x": 14, "y": 64, "w": 20, "h": 20, "label": "Response T", "accent": "#CC79A7", "font_size_pt": 7.5},
+    {"id": "ligand-node", "type": "icon", "role": "method", "entity_id": "ligand", "source_refs": ["B1"], "icon": "molecule", "x": 51, "y": 32, "w": 17, "h": 22, "label": "Ligand L", "accent": "#0072B2", "font_size_pt": 7.5},
+    {"id": "receptor-node", "type": "icon", "role": "method", "entity_id": "receptor", "source_refs": ["B1"], "icon": "membrane", "x": 76, "y": 32, "w": 17, "h": 22, "label": "Receptor R", "accent": "#D55E00", "font_size_pt": 7.5},
+    {"id": "method-label", "type": "text", "role": "method", "entity_id": "ligand", "source_refs": ["B1"], "claim_ref": {"source": "B1", "id": "c-method"}, "x": 51, "y": 62, "w": 42, "h": 17, "text": "Ligand L activates receptor R, which activates response T", "font_size_pt": 9, "min_font_size_pt": 7.5, "align": "center", "bold": true},
+    {"id": "response-chart", "type": "chart", "role": "result", "entity_id": "response", "source_refs": ["B1"], "chart_type": "line", "x": 107, "y": 30, "w": 44, "h": 42, "title": "Response trajectory", "x_label": "Time", "x_unit": "h", "y_label": "Response", "y_unit": "fold change", "y_axis_label": "Response (fold)", "show_values": true, "show_legend": false, "show_missing": true, "series": [
+      {"label": "Response T", "color": "#CC79A7", "marker": "circle", "points": [
+        {"measurement_ref": {"source": "B1", "id": "t0"}},
+        {"measurement_ref": {"source": "B1", "id": "t4"}},
+        {"measurement_ref": {"source": "B1", "id": "t8"}},
+        {"measurement_ref": {"source": "B1", "id": "t24"}}
+      ]}
+    ]},
+    {"id": "missing-note", "type": "text", "role": "result", "source_refs": ["B1"], "claim_ref": {"source": "B1", "id": "c-missing"}, "x": 108, "y": 76, "w": 42, "h": 8, "text": "Gap at 8 h: not reported; no interpolation", "font_size_pt": 7.5, "min_font_size_pt": 7, "color": "#5D6D7E", "align": "center"},
+    {"id": "response-metric", "type": "metric", "role": "conclusion", "entity_id": "response", "source_refs": ["B1"], "measurement_ref": {"source": "B1", "id": "t24"}, "label": "24 h response", "precision": 1, "x": 165, "y": 31, "w": 24, "h": 17, "font_size_pt": 10, "min_font_size_pt": 8, "bold": true, "color": "#006B4F", "align": "center"},
+    {"id": "conclusion-text", "type": "text", "role": "conclusion", "entity_id": "conclusion", "source_refs": ["B1"], "claim_ref": {"source": "B1", "id": "c-conclusion"}, "x": 164, "y": 55, "w": 26, "h": 26, "text": "Sustained receptor signaling increases response T", "font_size_pt": 9, "min_font_size_pt": 7.5, "bold": true, "align": "center"},
+    {"id": "source-note", "type": "text", "role": "annotation", "source_refs": ["B1"], "x": 8, "y": 97, "w": 130, "h": 5, "text": "Synthetic biology example; missing observations remain missing.", "font_size_pt": 7, "min_font_size_pt": 7, "color": "#5D6D7E"},
+    {"id": "edit-note", "type": "text", "role": "decoration", "decorative": true, "x": 151, "y": 97, "w": 42, "h": 5, "text": "Editable SVG objects", "font_size_pt": 7, "min_font_size_pt": 7, "color": "#5D6D7E", "align": "right"}
+  ],
+  "edges": [
+    {"id": "question-to-ligand", "from": "question-text", "to": "ligand-node", "relation": "sequence", "source_refs": ["B1"], "from_anchor": [1, 0.85], "color": "#5D6D7E"},
+    {"id": "ligand-to-receptor", "from": "ligand-node", "to": "receptor-node", "relation": "activates", "source_refs": ["B1"], "label": "activates", "color": "#0072B2"},
+    {"id": "receptor-to-response", "from": "receptor-node", "to": "response-chart", "relation": "activates", "source_refs": ["B1"], "color": "#D55E00"},
+    {"id": "response-to-conclusion", "from": "response-chart", "to": "conclusion-text", "relation": "sequence", "source_refs": ["B1"], "color": "#006B4F"}
+  ],
+  "requirements": [
+    {"id": "mainline", "description": "Question, mechanism, result, and conclusion are visible", "node_ids": ["question-text", "method-label", "response-chart", "conclusion-text"], "required": true, "source_refs": ["B1"]},
+    {"id": "missing-data", "description": "Unreported 8 h value remains an explicit gap", "node_ids": ["response-chart", "missing-note"], "required": true, "source_refs": ["B1"]}
+  ],
+  "uncertainties": [{"id": "missing-8h", "description": "Response at 8 h is not reported", "affected_ids": ["response-chart", "missing-note"], "status": "preserved-as-missing"}],
+  "changes": [{"version": "example-1", "action": "Created a synthetic biological mechanism and missing-data example"}],
+  "export": {"formats": ["svg", "png", "pdf"], "png_dpi": 300}
+}

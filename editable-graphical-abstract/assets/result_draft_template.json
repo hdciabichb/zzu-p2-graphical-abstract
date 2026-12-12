@@ -1,0 +1,11 @@
+{
+  "summary": "Briefly state the actual single-page result and its scientific scope.",
+  "status": "partial",
+  "limitations": [
+    "List unresolved evidence, visual, export, or review limitations; remove this placeholder text before use."
+  ],
+  "contract_notes": [
+    "Record any case-specific interpretation without replacing the original output_contract."
+  ],
+  "scientific_verification": "agent-source-audit-pending"
+}

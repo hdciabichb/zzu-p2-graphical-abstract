@@ -1,0 +1,36 @@
+{
+  "layout_version": "1.0",
+  "usage": "Coordinate starting points in mm only. Adapt to the case contract and evidence density; these are not scientific content templates.",
+  "horizontal-flow": {
+    "best_for": "Linear experiments, devices, workflows, and a single dominant result",
+    "canvas": {"width_mm": 180, "height_mm": 100, "margin_mm": 5, "reading_direction": "left-to-right"},
+    "regions": {
+      "question": {"x": 7, "y": 20, "w": 32, "h": 62},
+      "method": {"x": 45, "y": 20, "w": 42, "h": 62},
+      "result": {"x": 94, "y": 20, "w": 47, "h": 62},
+      "conclusion": {"x": 148, "y": 20, "w": 25, "h": 62}
+    }
+  },
+  "matched-comparison": {
+    "best_for": "Control versus intervention with aligned conditions and common scales",
+    "canvas": {"width_mm": 180, "height_mm": 105, "margin_mm": 5, "reading_direction": "custom"},
+    "regions": {
+      "question": {"x": 7, "y": 17, "w": 166, "h": 14},
+      "condition-a": {"x": 7, "y": 37, "w": 51, "h": 39},
+      "condition-b": {"x": 64, "y": 37, "w": 51, "h": 39},
+      "result": {"x": 122, "y": 32, "w": 51, "h": 49},
+      "conclusion": {"x": 7, "y": 85, "w": 166, "h": 12}
+    }
+  },
+  "central-mechanism": {
+    "best_for": "Nested scales, molecular-to-cellular mechanisms, or one central transformation",
+    "canvas": {"width_mm": 140, "height_mm": 140, "margin_mm": 5, "reading_direction": "custom"},
+    "regions": {
+      "question": {"x": 8, "y": 7, "w": 124, "h": 15},
+      "context": {"x": 7, "y": 35, "w": 30, "h": 42},
+      "method": {"x": 43, "y": 29, "w": 54, "h": 55},
+      "result": {"x": 103, "y": 35, "w": 30, "h": 42},
+      "conclusion": {"x": 12, "y": 94, "w": 116, "h": 34}
+    }
+  }
+}

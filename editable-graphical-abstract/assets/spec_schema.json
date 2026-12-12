@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence-linked graphical abstract specification",
+  "type": "object",
+  "required": ["schema_version", "canvas", "story", "sources", "nodes"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "title": {"type": "string"},
+        "case_id": {"type": ["string", "number"]},
+        "language": {"type": "string"},
+        "example_only": {"type": "boolean"}
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "required": ["width_mm", "height_mm"],
+      "properties": {
+        "width_mm": {"type": "number", "exclusiveMinimum": 0},
+        "height_mm": {"type": "number", "exclusiveMinimum": 0},
+        "background": {"type": "string"},
+        "margin_mm": {"type": "number", "minimum": 0},
+        "reading_direction": {"enum": ["left-to-right", "top-to-bottom", "custom"]}
+      }
+    },
+    "story": {
+      "type": "object",
+      "required": ["question", "method", "result", "conclusion"],
+      "properties": {
+        "question": {"$ref": "#/$defs/storyPart"},
+        "method": {"$ref": "#/$defs/storyPart"},
+        "result": {"$ref": "#/$defs/storyPart"},
+        "conclusion": {"$ref": "#/$defs/storyPart"}
+      }
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/source"}
+    },
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "requirements": {"type": "array", "items": {"$ref": "#/$defs/requirement"}},
+    "uncertainties": {"type": "array", "items": {"type": "object"}},
+    "changes": {"type": "array", "items": {"type": "object"}},
+    "export": {
+      "type": "object",
+      "properties": {
+        "formats": {"type": "array", "items": {"enum": ["svg", "png", "pdf"]}, "uniqueItems": true},
+        "png_dpi": {"type": "integer", "minimum": 72}
+      }
+    }
+  },
+  "$defs": {
+    "storyPart": {
+      "type": "object",
+      "required": ["node_ids", "source_refs"],
+      "properties": {
+        "node_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["path", "locator", "excerpt"],
+      "properties": {
+        "path": {"type": "string"},
+        "locator": {"type": "string"},
+        "excerpt": {"type": "string"},
+        "kind": {"enum": ["text", "pdf", "table", "image", "data", "other"]},
+        "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+        "assertions": {"type": "array", "items": {"$ref": "#/$defs/assertion"}},
+        "claims": {"type": "object", "additionalProperties": {"$ref": "#/$defs/claim"}},
+        "measurements": {"type": "object", "additionalProperties": {"$ref": "#/$defs/measurement"}}
+      }
+    },
+    "entity": {
+      "type": "object",
+      "required": ["id", "label"],
+      "properties": {"id": {"type": "string"}, "label": {"type": "string"}}
+    },
+    "assertion": {
+      "type": "object",
+      "required": ["subject", "predicate", "object"],
+      "properties": {
+        "subject": {"type": "string"},
+        "predicate": {"enum": ["sequence", "causes", "activates", "inhibits", "transports", "associates", "measures", "contains", "labels"]},
+        "object": {"type": "string"},
+        "qualifier": {"type": "string"}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": ["display_text", "statement"],
+      "properties": {
+        "display_text": {"type": "string"},
+        "statement": {"type": "string"},
+        "qualifier": {"type": "string"}
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "properties": {
+        "value": {"type": ["number", "null"]},
+        "unit": {"type": "string"},
+        "x": {"type": ["string", "number", "null"]},
+        "error_low": {"type": ["number", "null"]},
+        "error_high": {"type": ["number", "null"]},
+        "error_type": {"type": "string"},
+        "conditions": {"type": "string"},
+        "locator": {"type": "string"}
+      }
+    },
+    "measurementRef": {
+      "type": "object",
+      "required": ["source", "id"],
+      "properties": {"source": {"type": "string"}, "id": {"type": "string"}}
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "type", "x", "y", "w", "h"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+        "type": {"enum": ["text", "metric", "icon", "shape", "stack", "chart", "legend", "image"]},
+        "role": {"enum": ["question", "method", "result", "conclusion", "annotation", "data", "entity", "decoration"]},
+        "entity_id": {"type": "string"},
+        "source_refs": {"type": "array", "items": {"type": "string"}},
+        "x": {"type": "number"}, "y": {"type": "number"},
+        "w": {"type": "number", "exclusiveMinimum": 0},
+        "h": {"type": "number", "exclusiveMinimum": 0},
+        "layer": {"type": "string"},
+        "text": {"type": "string"},
+        "font_size_pt": {"type": "number", "exclusiveMinimum": 0},
+        "min_font_size_pt": {"type": "number", "exclusiveMinimum": 0},
+        "measurement_ref": {"$ref": "#/$defs/measurementRef"},
+        "claim_ref": {"$ref": "#/$defs/measurementRef"},
+        "icon": {"type": "string"},
+        "chart_type": {"enum": ["bar", "line", "scatter", "heatmap"]},
+        "uncertainty_refs": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "from", "to", "relation", "source_refs"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+        "from": {"type": "string"}, "to": {"type": "string"},
+        "relation": {"enum": ["sequence", "causes", "activates", "inhibits", "transports", "associates", "measures", "contains", "labels"]},
+        "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "label": {"type": "string"},
+        "geometry": {"enum": ["straight", "curve", "elbow"]},
+        "certainty": {"enum": ["asserted", "uncertain"]}
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "required": ["id", "description", "node_ids"],
+      "properties": {
+        "id": {"type": "string"},
+        "description": {"type": "string"},
+        "node_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "required": {"type": "boolean"},
+        "source_refs": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

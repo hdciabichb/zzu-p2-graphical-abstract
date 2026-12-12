@@ -1,0 +1,15 @@
+{
+  "reviewer_type": "agent",
+  "human_verified": false,
+  "scientific": {
+    "status": "not-recorded",
+    "method": "",
+    "notes": "Use passed or passed-with-limitations only after a rendered-mark to evidence-triple/measurement audit. List unresolved concerns explicitly."
+  },
+  "visual": {
+    "status": "not-recorded",
+    "method": "",
+    "notes": "Use passed or passed-with-limitations only after opening the actual final PNG and, when required, a PDF rasterization at target size."
+  },
+  "notes": "Agent review is not human verification. Do not change human_verified to true unless a human actually performed and recorded the review."
+}

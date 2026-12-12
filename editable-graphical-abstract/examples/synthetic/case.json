@@ -1,0 +1,10 @@
+{
+  "case_id": "synthetic-example-only",
+  "output_contract": {
+    "required_formats": ["svg"],
+    "required_result_fields": ["case_id", "output_contract", "status", "artifacts"],
+    "canvas_mm": {"width": 180, "height": 100},
+    "single_page": true
+  },
+  "task": "Illustrative invocation only: create a one-page editable graphical abstract from source.md. This is not an official competition case."
+}
